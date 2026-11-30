@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>عمرو AI Ultimate</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#19243b;--line:#293653;--text:#f4f7ff;--muted:#9eabc5;--blue:#3978ff;--purple:#814cff;--green:#19b77a;--red:#ef5362}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Arial,sans-serif}body{overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column;background:radial-gradient(ellipse at 90% 0%,#18254a 0,transparent 42%),var(--bg)}
+header{padding:12px 14px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line);background:#0d1425ed}.logo{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--blue));font-size:23px;box-shadow:0 7px 25px #3978ff40}.brand{flex:1;min-width:0}.brand b{display:block;font-size:16px}.brand small{color:var(--muted);font-size:11px}.status{font-size:10px;padding:6px 9px;border-radius:20px;background:#173c35;color:#7cf0c1}
+.toolbar{display:flex;gap:7px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.toolbar button,.chip{white-space:nowrap;background:var(--panel2);border:1px solid var(--line);padding:8px 11px;border-radius:12px;font-size:12px}.toolbar button:active,.action:active{transform:scale(.97)}
+.chat{flex:1;overflow:auto;padding:16px 12px 22px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}.welcome{margin:auto 0;text-align:center;padding:22px 15px;color:var(--muted)}.welcome .big{font-size:42px}.welcome h2{color:var(--text);font-size:20px;margin:8px 0}.welcome p{font-size:13px;line-height:1.8}.suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:15px}.suggestions button{background:#17233b;border:1px solid var(--line);border-radius:18px;padding:9px 12px;font-size:12px}
+.msg{max-width:94%;padding:12px 14px;border-radius:18px;line-height:1.8;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}.msg.user{align-self:flex-start;background:linear-gradient(135deg,#2868e9,#5146bd);border-top-right-radius:5px}.msg.ai{align-self:flex-end;background:var(--panel);border:1px solid var(--line);border-top-left-radius:5px}.msg .meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;color:var(--muted);font-size:10px}.msg .meta button{background:transparent;color:#9fb8ff;font-size:11px;padding:2px}.msg img{max-width:100%;max-height:230px;object-fit:contain;border-radius:12px;display:block;margin-bottom:8px}
+pre{direction:ltr;text-align:left;white-space:pre;overflow:auto;background:#070b14;border:1px solid #293653;border-radius:12px;padding:12px;color:#b7f3e1;font-size:12px;line-height:1.6}code{font-family:ui-monospace,Consolas,monospace}.typing{display:none;align-self:flex-end;background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:15px;color:var(--muted);font-size:12px}
+.attachments{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px}.attachment{background:#202d47;border:1px solid var(--line);padding:6px 9px;border-radius:10px;font-size:11px;color:#dbe7ff}
+.composer{padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#10182a;border-top:1px solid var(--line)}.tools{display:flex;gap:7px;margin-bottom:8px}.tools button{width:35px;height:34px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:16px}.tools button.active{background:#512e82;border-color:#9b70ff}.entry{display:flex;gap:8px;align-items:flex-end}.entry textarea{flex:1;resize:none;max-height:125px;min-height:47px;border:1px solid #354462;background:#0b1221;color:var(--text);border-radius:17px;padding:12px 14px;outline:none;font-size:14px;line-height:1.5}.entry textarea:focus{border-color:var(--blue)}.send{width:48px;height:47px;border-radius:16px;background:linear-gradient(135deg,var(--purple),var(--blue));font-size:20px}.hint{text-align:center;color:#73819d;font-size:10px;margin-top:7px}
+.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:5}.sheet{width:min(100%,760px);max-height:85dvh;overflow:auto;background:#121a2d;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px}.sheet h3{margin:0 0 14px}.sheet label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}.sheet input,.sheet textarea{width:100%;background:#0b1221;color:white;border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}.sheet textarea{min-height:80px}.sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sheet button{padding:10px 13px;border-radius:11px;background:var(--blue)}.sheet .secondary{background:var(--panel2);border:1px solid var(--line)}.toggle{display:flex!important;align-items:center;gap:8px;color:var(--text)!important}.toggle input{width:auto}
+@media(min-width:600px){.app{border-inline:1px solid #1c2942}.chat{padding:22px 20px}.msg{max-width:88%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">🧠</div><div class="brand"><b>عمرو AI <span style="color:#a98aff">ULTIMATE</span></b><small id="subtitle">مساعدك الشخصي • عربي</small></div><div class="status" id="connection">محلي</div></header>
+<nav class="toolbar">
+<button onclick="newChat()">＋ محادثة جديدة</button><button onclick="openSettings()">⚙️ الإعدادات</button><button onclick="showHistory()">🗂️ المحادثات</button><button onclick="clearCurrent()">🧹 مسح المحادثة</button>
+</nav>
+<main class="chat" id="chat">
+<div class="welcome" id="welcome"><div class="big">✨</div><h2>أهلاً بيك في عمرو AI</h2><p>مساعد عربي بنظام هجين: أدوات محلية بدون إنترنت، وذكاء اصطناعي حقيقي عند إعداد الخادم.</p><div class="suggestions"><button onclick="quick('علمني HTML من الصفر')">علمني HTML</button><button onclick="quick('احسب 125 × 24')">احسب عملية</button><button onclick="quick('اكتب لعبة بسيطة بـ JavaScript')">اكتب كود</button><button onclick="quick('إيه إمكانياتك؟')">إمكانياتك</button></div></div>
+</main>
+<div class="typing" id="typing">عمرو AI بيفكر...</div>
+<div class="attachments" id="attachments"></div>
+<section class="composer">
+<div class="tools">
+<button title="إرفاق صورة" onclick="document.getElementById('imageInput').click()">🖼️</button>
+<button title="إرفاق ملف" onclick="document.getElementById('fileInput').click()">📎</button>
+<button title="تسجيل صوت" id="mic" onclick="voiceInput()">🎤</button>
+<button title="قراءة آخر رد" onclick="readLast()">🔊</button>
+<button title="البحث على الإنترنت" id="webToggle" onclick="toggleWeb()">🌐</button>
+<button title="إيقاف الصوت" onclick="stopSpeech()">⏹️</button>
+</div>
+<div class="entry"><textarea id="prompt" rows="1" placeholder="اكتب سؤالك هنا..."></textarea><button class="send" onclick="send()">➤</button></div>
+<div class="hint">قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة. لا تضع مفاتيح API داخل هذا الملف.</div>
+</section>
+<input hidden type="file" id="imageInput" accept="image/*">
+<input hidden type="file" id="fileInput" accept=".txt,.md,.csv,.json,.html,.css,.js,.xml,.log,.pdf,.docx">
+<input hidden type="file" id="importInput" accept=".json">
+</div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const STORE="amr_ai_ultimate_v1";
+let state={chats:[],current:null,web:false,attachment:null,lastReply:"",busy:false};
+function safeLoad(){try{const x=JSON.parse(localStorage.getItem(STORE)||"{}");if(x&&Array.isArray(x.chats))state.chats=x.chats;}catch(e){state.chats=[]}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({chats:state.chats}));}catch(e){toast("مساحة التخزين ممتلئة؛ احذف بعض المحادثات القديمة أو الصور.")}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function current(){return state.chats.find(c=>c.id===state.current)}
+function ensureChat(){if(!current()){const c={id:id(),title:"محادثة جديدة",messages:[],updated:Date.now()};state.chats.unshift(c);state.current=c.id;persist()}return current()}
+function time(){return new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function format(s){
+  const blocks=[];
+  let x=String(s).replace(/```([\w+-]*)\n?([\s\S]*?)```/g,(_,lang,code)=>{
+    const idx=blocks.length;
+    blocks.push('<pre><code>'+esc(code.replace(/\n$/,""))+'</code></pre>');
+    return `@@CODEBLOCK_${idx}@@`;
+  });
+  x=esc(x)
+    .replace(/\*\*(.*?)\*\*/g,"<b>$1</b>")
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\n/g,"<br>");
+  x=x.replace(/@@CODEBLOCK_(\d+)@@/g,(_,i)=>blocks[Number(i)]||"");
+  return x;
+}
+function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#263654;padding:10px 15px;border-radius:12px;z-index:9;font-size:12px";document.body.append(d);setTimeout(()=>d.remove(),2400)}
+function render(){
+  const box=$("chat"),c=current();
+  box.innerHTML="";
+  if(!c||!c.messages.length){box.innerHTML=$("welcome").outerHTML;return}
+  c.messages.forEach((m,i)=>{
+    const d=document.createElement("div");
+    d.className="msg "+(m.role==="user"?"user":"ai");
+    let image=m.image?'<img src="'+esc(m.image)+'" alt="الصورة المرفقة">':"";
+    const extraBtns=m.role==="assistant"
+      ?'<button onclick="copyMessage('+i+')">نسخ</button><button onclick="speakText('+i+')">استمع</button><button onclick="retryMessage('+i+')">إعادة</button>'
+      :'';
+    d.innerHTML=image+format(m.text||"")+'<div class="meta"><span>'+esc(m.time||"")+'</span>'+extraBtns+'<button onclick="deleteMessage('+i+')">حذف</button></div>';
+    box.append(d);
+  });
+  box.scrollTop=box.scrollHeight;
+}
+function deleteMessage(i){
+  const c=current();
+  if(!c||!c.messages[i])return;
+  c.messages.splice(i,1);
+  c.updated=Date.now();
+  persist();
+  render();
+}
+function retryMessage(i){
+  if(state.busy)return;
+  const c=current();
+  if(!c)return;
+  let prevUserText="";
+  for(let j=i-1;j>=0;j--){
+    if(c.messages[j]?.role==="user"){prevUserText=c.messages[j].text||"";break}
+  }
+  if(!prevUserText){toast("لا يوجد سؤال سابق لإعادة المحاولة");return}
+  c.messages.splice(i,1);
+  persist();
+  render();
+  runAssistant(prevUserText,"","");
+}
+function newChat(){state.current=null;ensureChat();render();$("prompt").focus()}
+function clearCurrent(){const c=current();if(!c)return;if(!confirm("تمسح رسائل المحادثة الحالية؟"))return;c.messages=[];persist();render()}
+function showHistory(){
+  let html='<h3>المحادثات السابقة</h3>';
+  if(!state.chats.length)html+='<p>لا توجد محادثات محفوظة.</p>';
+  state.chats.forEach(c=>{
+    html+='<div style="display:flex;gap:8px;margin:8px 0"><button class="secondary" style="flex:1;text-align:right" onclick="loadChat(\''+c.id+'\')">'+esc(c.title||"محادثة")+' · '+new Date(c.updated).toLocaleDateString("ar-EG")+'</button><button class="secondary" onclick="deleteChat(\''+c.id+'\')">حذف</button></div>';
+  });
+  html+='<div class="row"><button class="secondary" onclick="exportChats()">تصدير JSON</button><button class="secondary" onclick="$(\'importInput\').click()">استيراد JSON</button><button class="secondary" onclick="closeSheet()">إغلاق</button></div>';
+  $("sheet").innerHTML=html;
+  openSheet();
+}
+function exportChats(){
+  const blob=new Blob([JSON.stringify({chats:state.chats,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="amr-ai-chats.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("تم تصدير المحادثات");
+}
+$("importInput").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());
+    if(!Array.isArray(data.chats))throw new Error("صيغة غير صحيحة");
+    const existingIds=new Set(state.chats.map(c=>c.id));
+    for(const ch of data.chats){
+      if(ch&&Array.isArray(ch.messages)){
+        state.chats.push({
+          id:existingIds.has(ch.id)?id():(ch.id||id()),
+          title:String(ch.title||"محادثة مستوردة").slice(0,50),
+          messages:ch.messages,
+          updated:Number(ch.updated)||Date.now()
+        });
+      }
+    }
+    state.chats.sort((a,b)=>(b.updated||0)-(a.updated||0));
+    if(state.chats.length)state.current=state.chats[0].id;
+    persist();render();showHistory();toast("تم استيراد المحادثات");
+  }catch(err){toast("تعذر الاستيراد: "+err.message)}
+  e.target.value="";
+});
+function loadChat(x){state.current=x;closeSheet();render()}
+function deleteChat(x){if(!confirm("حذف المحادثة نهائياً؟"))return;state.chats=state.chats.filter(c=>c.id!==x);if(state.current===x)state.current=null;persist();showHistory();render()}
+function openSheet(){$("overlay").style.display="flex"}function closeSheet(){$("overlay").style.display="none"}
+function openSettings(){
+  const cfg=config();
+  $("sheet").innerHTML='<h3>إعدادات عمرو AI</h3><label>رابط الخادم الآمن (Backend URL)</label><input id="endpoint" placeholder="https://your-worker.example.workers.dev/chat" value="'+esc(cfg.endpoint||"")+'"><label>مفتاح وصول اختياري للخادم (X-App-Key)</label><input id="appKey" placeholder="اتركه فارغاً إذا لم تضبطه في Worker" value="'+esc(cfg.appKey||"")+'"><label>اسمك</label><input id="uname" value="'+esc(cfg.name||"عمرو")+'"><label class="toggle"><input type="checkbox" id="speak" '+(cfg.autoSpeak?"checked":"")+'> قراءة ردود المساعد تلقائياً</label><label class="toggle"><input type="checkbox" id="localOnly" '+(cfg.localOnly?"checked":"")+'> وضع محلي فقط (بدون إرسال بيانات للخادم)</label><p style="font-size:11px;color:#9eabc5;line-height:1.7">رابط الخادم هو عنوان خدمة تنشرها بنفسك. لا تضع مفتاح OpenAI هنا. الصور والرسائل التي ترسلها للخادم ستُعالج لدى مزود الخدمة.</p><div class="row"><button onclick="saveSettings()">حفظ الإعدادات</button><button class="secondary" onclick="closeSheet()">إلغاء</button></div>';
+  openSheet();
+}
+function saveSettings(){
+  const c={
+    endpoint:$("endpoint").value.trim(),
+    appKey:$("appKey").value.trim(),
+    name:$("uname").value.trim()||"عمرو",
+    autoSpeak:$("speak").checked,
+    localOnly:$("localOnly").checked
+  };
+  localStorage.setItem("amr_ai_cfg",JSON.stringify(c));
+  closeSheet();updateStatus();toast("تم حفظ الإعدادات");
+}
+function config(){try{return JSON.parse(localStorage.getItem("amr_ai_cfg")||"{}")}catch(e){return {}}}
+function updateStatus(){const c=config();$("connection").textContent=c.endpoint&&!c.localOnly?"متصل عند الطلب":"محلي"}
+function toggleWeb(){state.web=!state.web;$("webToggle").classList.toggle("active",state.web);toast(state.web?"تم تفعيل طلب البحث للرسالة القادمة":"تم إيقاف البحث")}
+function quick(t){$("prompt").value=t;send()}
+function add(role,text,extra={}){const c=ensureChat();c.messages.push({role,text,time:time(),...extra});c.updated=Date.now();if(c.messages.length===1&&role==="user")c.title=text.slice(0,34);persist();render()}
+function copyMessage(i){const t=current()?.messages[i]?.text||"";navigator.clipboard?.writeText(t).then(()=>toast("تم النسخ")).catch(()=>toast("تعذر النسخ؛ حدد النص وانسخه"))}
+function speakText(i){const t=current()?.messages[i]?.text||"";speak(t)}
+function speak(t){if(!("speechSynthesis"in window)){toast("قراءة الصوت غير مدعومة في المتصفح");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-EG";u.rate=1;const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith("ar"));if(v)u.voice=v;speechSynthesis.speak(u)}
+function readLast(){const c=current();const m=c?.messages.slice().reverse().find(x=>x.role==="assistant");if(m)speak(m.text);else toast("مفيش رد لقراءته")}
+function stopSpeech(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+function voiceInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("التعرف على الصوت غير متاح؛ جرّب Chrome مع اتصال بالإنترنت");return}const r=new SR();r.lang="ar-EG";r.interimResults=false;r.maxAlternatives=1;$("mic").classList.add("active");r.onresult=e=>{$("prompt").value=e.results[0][0].transcript;send()};r.onerror=()=>toast("ماقدرتش أتعرف على الكلام؛ حاول تاني");r.onend=()=>$("mic").classList.remove("active");try{r.start()}catch(e){toast("التسجيل شغال بالفعل")}}
+let imageData=null,fileContext="";
+$("imageInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){toast("حجم الصورة لازم يكون أقل من 5 ميجابايت");e.target.value="";return}if(!f.type.startsWith("image/"))return;imageData=await toDataURL(f);$("attachments").innerHTML='<span class="attachment">🖼️ '+esc(f.name)+' <button onclick="removeAttachment()">×</button></span>';toast("الصورة جاهزة للإرسال")});
+$("fileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){toast("الملف أكبر من 2 ميجابايت");e.target.value="";return}const ext=f.name.split(".").pop().toLowerCase();if(ext==="pdf"||ext==="docx"){toast("قراءة PDF وDOCX مباشرة تحتاج إضافة محلل ملفات للخادم. حالياً ارفع TXT أو MD أو CSV أو JSON أو ملفات الكود.");e.target.value="";return}fileContext=await f.text();$("attachments").innerHTML='<span class="attachment">📎 '+esc(f.name)+' <button onclick="removeAttachment()">×</button></span>';toast("تم تحميل محتوى الملف")});
+function removeAttachment(){imageData=null;fileContext="";$("attachments").innerHTML="";$("imageInput").value="";$("fileInput").value=""}
+function toDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+function localThink(q){
+  const t=q.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").trim();
+  let m;
+  if(/^(ازيك|عامل ايه|السلام عليكم|اهلا|صباح الخير|مساء الخير)/.test(t))return `أهلاً بيك يا ${config().name||"عمرو"} ❤️ أنا جاهز أساعدك. تحب نشتغل على إيه؟`;
+  if(t.includes("امكانياتك")||t.includes("تقدر تعمل ايه"))return "أقدر أساعدك محلياً في الحسابات والردود الأساسية وكتابة أمثلة برمجية بسيطة. ومع إعداد الخادم الآمن أقدر أستخدم نموذج ذكاء اصطناعي حقيقي، وأحلل الصور والملفات النصية وأطلب البحث على الإنترنت.";
+  if((m=t.match(/(-?\d+(?:\.\d+)?)\s*([+*/x×÷-])\s*(-?\d+(?:\.\d+)?)/))){
+    const a=+m[1],b=+m[3],op=m[2];
+    const v=op==="+"?a+b:op==="-"?a-b:(op==="*"||op==="x"||op==="×")?a*b:(b===0?"لا يمكن القسمة على صفر":a/b);
+    return "🧮 النتيجة: "+v;
+  }
+  if(t.includes("html"))return `HTML هي لغة بناء هيكل صفحات الويب. مثال:
+\`\`\`html
+<h1>أهلاً بيك</h1>
+<button>اضغط هنا</button>
+\`\`\`
+جرّب المثال في محرر HTML.`;
+  if(t.includes("css"))return `CSS مسؤولة عن تنسيق الصفحة:
+\`\`\`css
+button { background: #3978ff; color: white; border-radius: 12px; padding: 12px; }
+\`\`\``;
+  if(t.includes("javascript")||t.includes("جافاسكربت"))return `JavaScript بتضيف التفاعل والمنطق:
+\`\`\`js
+const button = document.querySelector('button');
+button.addEventListener('click', () => alert('أهلاً!'));
+\`\`\``;
+  if(t.includes("نكت"))return "مرة مبرمج دخل مطعم، النادل سأله تحب تاكل إيه؟ قاله: عندكم وجبة كومبو؟ 😄";
+  return "أنا شغال حالياً بالمحرك المحلي، ومش عندي إجابة موثوقة للسؤال ده بدون اتصال بمحرك الذكاء الاصطناعي. افتح الإعدادات وأضف رابط الخادم، أو جرّب سؤال حساب أو مساعدة برمجية بسيطة.";
+}
+async function runAssistant(q,img,file,web=false){
+  const cfg=config();
+  state.busy=true;
+  $("typing").style.display="block";
+  try{
+    let reply;
+    if(cfg.endpoint&&!cfg.localOnly){
+      const c=current();
+      const history=(c?.messages||[]).slice(-20).map(m=>({role:m.role==="assistant"?"assistant":"user",content:m.text||""}));
+      const reqHeaders={"Content-Type":"application/json"};
+      if(cfg.appKey)reqHeaders["X-App-Key"]=cfg.appKey;
+      const response=await fetch(cfg.endpoint,{
+        method:"POST",
+        headers:reqHeaders,
+        body:JSON.stringify({messages:history,web_search:web,image:img,file_text:file})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||("الخادم رد برمز "+response.status));
+      reply=data.reply||data.output_text||"وصل رد فارغ من الخادم.";
+    }else{
+      reply=localThink(q);
+    }
+    add("assistant",reply);
+    state.lastReply=reply;
+    if(cfg.autoSpeak)speak(reply);
+  }catch(err){
+    const fallback=localThink(q);
+    add("assistant",`${fallback}\n\n⚠️ تعذر الاتصال بالخادم: ${err.message}\nتأكد من رابط الخادم والإنترنت وإعداداته.`);
+  }finally{
+    state.busy=false;
+    $("typing").style.display="none";
+    $("prompt").focus();
+  }
+}
+async function send(){
+  if(state.busy)return;
+  const q=$("prompt").value.trim();
+  if(!q&&!imageData&&!fileContext)return;
+  const img=imageData,file=fileContext,web=state.web;
+  add("user",q||"حلّل المرفق من فضلك",{image:img||null});
+  $("prompt").value="";
+  $("prompt").style.height="auto";
+  removeAttachment();
+  state.web=false;
+  $("webToggle").classList.remove("active");
+  await runAssistant(q,img,file,web);
+}
+$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("prompt").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,125)+"px"});
+safeLoad();
+if(state.chats.length)state.current=state.chats[0].id;else ensureChat();
+render();
+updateStatus();
+if("speechSynthesis"in window)speechSynthesis.getVoices();
+</script>
+</body></html>
